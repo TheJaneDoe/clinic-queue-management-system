@@ -1,0 +1,452 @@
+/* ── Reset & Base ─────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #eef2ff;
+  color: #1e1b4b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Wrapper ──────────────────────────────────────── */
+
+.app-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 32px 60px;
+}
+
+/* ── Page Title ───────────────────────────────────────── */
+
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #3730a3;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* ── Global h2 ────────────────────────────────────────── */
+
+h2 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a5b4fc;
+  margin: 0 0 12px;
+}
+
+/* ── HR divider ───────────────────────────────────────── */
+
+hr {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════
+   TWO-COLUMN PAGE LAYOUT
+   ══════════════════════════════════════════════════════ */
+
+.app-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: auto;
+  column-gap: 24px;
+  align-items: start;
+}
+
+.page-title {
+  grid-column: 1 / -1;
+}
+
+form {
+  grid-column: 1;
+  grid-row: 2 / 10;
+  background-color: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 14px;
+  padding: 28px;
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+.app-container > h2:first-of-type {
+  grid-column: 1;
+  grid-row: 2;
+  margin-bottom: 8px;
+}
+
+form {
+  grid-row: 3 / 12;
+}
+
+.analytics-grid {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-self: start;
+}
+
+.dashboard-grid {
+  grid-column: 2;
+}
+
+.app-container > h2:not(:first-of-type) {
+  grid-column: 2;
+}
+
+.app-container > .dashboard-grid:last-of-type {
+  grid-column: 2;
+}
+
+.app-container > input[type="text"] {
+  grid-column: 2;
+}
+
+.app-container > table {
+  grid-column: 2;
+}
+
+.app-container > div:last-child {
+  grid-column: 2;
+}
+
+/* ── Analytics Cards ──────────────────────────────────── */
+
+.analytics-card {
+  background-color: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.analytics-card h3 {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #818cf8;
+  margin-bottom: 10px;
+}
+
+.analytics-card p {
+  font-size: 30px;
+  font-weight: 700;
+  color: #312e81;
+  line-height: 1;
+}
+
+/* ── Form Fields ──────────────────────────────────────── */
+
+form div {
+  margin-bottom: 18px;
+}
+
+form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 7px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form select {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 14px;
+  background-color: #f5f3ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  color: #1e1b4b;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+form input:focus,
+form select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+form input::placeholder {
+  color: #c7d2fe;
+}
+
+form button[type="submit"] {
+  width: 100%;
+  padding: 13px;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+  margin-top: 4px;
+}
+
+form button[type="submit"]:hover  { background-color: #4338ca; }
+form button[type="submit"]:active { transform: scale(0.98); }
+
+/* ── Queue & Doctor Grid ──────────────────────────────── */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+/* ── Queue Cards ──────────────────────────────────────── */
+
+.section-card {
+  background-color: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.section-title {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: #818cf8 !important;
+  margin-bottom: 14px !important;
+  margin-top: 0 !important;
+}
+
+.section-card > p {
+  font-size: 14px;
+  color: #c7d2fe;
+}
+
+.queue-item {
+  padding: 10px 14px;
+  background-color: #eef2ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4f46e5;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  margin-bottom: 8px;
+}
+
+.queue-item:last-child { margin-bottom: 0; }
+
+/* ── Doctor Cards ─────────────────────────────────────── */
+
+.doctor-card {
+  background-color: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+.doctor-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #312e81;
+  margin-bottom: 8px;
+}
+
+.doctor-card > p {
+  font-size: 14px;
+  color: #818cf8;
+  margin-bottom: 12px;
+}
+
+.available {
+  color: #059669 !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.busy {
+  color: #dc2626 !important;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.doctor-card button {
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 8px;
+}
+
+/* Take Next Patient */
+.doctor-card button:last-child {
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #4f46e5;
+}
+
+.doctor-card button:last-child:hover {
+  background-color: #e0e7ff;
+}
+
+/* Complete Consultation */
+.doctor-card button:first-of-type:not(:last-child) {
+  background-color: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #059669;
+}
+
+.doctor-card button:first-of-type:not(:last-child):hover {
+  background-color: #d1fae5;
+}
+
+/* ── Search Input ─────────────────────────────────────── */
+
+.app-container > input[type="text"] {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 14px;
+  background-color: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 9px;
+  color: #1e1b4b;
+  outline: none;
+  margin-bottom: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: block;
+}
+
+.app-container > input[type="text"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.app-container > input[type="text"]::placeholder {
+  color: #c7d2fe;
+}
+
+/* ── Table ────────────────────────────────────────────── */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: #ffffff;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #f5f3ff;
+}
+
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #818cf8;
+  font-weight: 700;
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e7ff;
+}
+
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #e0e7ff;
+  color: #6366f1;
+}
+
+td:first-child {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  color: #a5b4fc;
+}
+
+td:nth-child(2) {
+  color: #312e81;
+  font-weight: 700;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background-color: #f5f3ff;
+}
+
+/* ── Registration Success Banner ─────────────────────── */
+
+.app-container > div:last-child {
+  margin-top: 16px;
+  background-color: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+
+.app-container > div:last-child h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #059669;
+  margin-bottom: 10px;
+}
+
+.app-container > div:last-child p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.app-container > div:last-child p strong {
+  color: #374151;
+  font-weight: 600;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  form {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+  }
+
+  .analytics-grid,
+  .dashboard-grid,
+  .app-container > h2,
+  .app-container > input[type="text"],
+  .app-container > table,
+  .app-container > div:last-child {
+    grid-column: 1;
+  }
+
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
